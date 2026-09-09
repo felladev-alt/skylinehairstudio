@@ -1,0 +1,4142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JAZZY SALON | Beauty & Wellness</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+
+<style>
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+:root{
+
+    --cream:#f8f3ed;
+    --white:#ffffff;
+    --black:#171515;
+    --gold:#b58b55;
+    --gold-light:#d5b37e;
+    --brown:#59483a;
+    --muted:#77716b;
+    --border:#e7ddd2;
+
+    --shadow:
+    0 20px 60px rgba(55,38,25,.10);
+
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:"DM Sans",sans-serif;
+
+    color:var(--black);
+
+    background:var(--cream);
+
+    overflow-x:hidden;
+
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button,
+input,
+select,
+textarea{
+    font-family:inherit;
+}
+
+img{
+    width:100%;
+    display:block;
+}
+
+
+/* =========================================================
+   TOP PROMOTIONAL SLIDESHOW
+========================================================= */
+
+.offer-slider{
+
+    position:relative;
+
+    width:100%;
+
+    height:155px;
+
+    overflow:hidden;
+
+    background:#171515;
+
+}
+
+
+/* INDIVIDUAL SLIDES */
+
+.offer-slide{
+
+    position:absolute;
+
+    inset:0;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:
+    opacity .7s ease,
+    visibility .7s ease;
+
+}
+
+
+.offer-slide.active{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+
+.offer-slide img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+}
+
+
+/* DARK IMAGE OVERLAY */
+
+.offer-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    padding:15px 70px;
+
+    background:
+    linear-gradient(
+        90deg,
+        rgba(0,0,0,.72),
+        rgba(0,0,0,.35),
+        rgba(0,0,0,.72)
+    );
+
+    color:white;
+
+}
+
+
+/* OFFER TEXT */
+
+.offer-overlay span{
+
+    color:var(--gold-light);
+
+    font-size:11px;
+
+    font-weight:700;
+
+    letter-spacing:3px;
+
+}
+
+
+.offer-overlay h2{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:36px;
+
+    line-height:1;
+
+    margin:7px 0;
+
+}
+
+
+.offer-overlay p{
+
+    font-size:14px;
+
+    margin-bottom:11px;
+
+}
+
+
+/* OFFER BUTTON */
+
+.offer-btn{
+
+    display:inline-block;
+
+    padding:7px 18px;
+
+    border:1px solid rgba(255,255,255,.75);
+
+    border-radius:25px;
+
+    color:white;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    transition:.3s;
+
+}
+
+
+.offer-btn:hover{
+
+    background:white;
+
+    color:var(--black);
+
+}
+
+
+/* SLIDER ARROWS */
+
+.offer-arrow{
+
+    position:absolute;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    width:40px;
+
+    height:40px;
+
+    border:1px solid rgba(255,255,255,.5);
+
+    border-radius:50%;
+
+    background:rgba(0,0,0,.3);
+
+    color:white;
+
+    font-size:29px;
+
+    line-height:30px;
+
+    cursor:pointer;
+
+    z-index:5;
+
+    transition:.3s;
+
+}
+
+
+.offer-arrow:hover{
+
+    background:white;
+
+    color:var(--black);
+
+}
+
+
+.offer-prev{
+    left:20px;
+}
+
+.offer-next{
+    right:20px;
+}
+
+
+/* SLIDE DOTS */
+
+.offer-dots{
+
+    position:absolute;
+
+    bottom:10px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    display:flex;
+
+    gap:7px;
+
+    z-index:5;
+
+}
+
+
+.offer-dot{
+
+    width:7px;
+
+    height:7px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.5);
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+
+.offer-dot.active{
+
+    width:22px;
+
+    border-radius:10px;
+
+    background:white;
+
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+header{
+
+    position:sticky;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    z-index:1000;
+
+    background:
+    rgba(248,243,237,.92);
+
+    backdrop-filter:blur(15px);
+
+    border-bottom:
+    1px solid rgba(181,139,85,.12);
+
+}
+
+
+.navbar{
+
+    max-width:1250px;
+
+    margin:auto;
+
+    height:82px;
+
+    padding:0 25px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+}
+
+
+.logo{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:28px;
+
+    letter-spacing:2px;
+
+}
+
+
+.logo span{
+    color:var(--gold);
+}
+
+
+.nav-links{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:30px;
+
+    list-style:none;
+
+}
+
+
+.nav-links a{
+
+    font-size:14px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+
+.nav-links a:hover{
+
+    color:var(--gold);
+
+}
+
+
+.nav-book{
+
+    padding:12px 20px;
+
+    background:var(--black);
+
+    color:white !important;
+
+    border-radius:30px;
+
+}
+
+
+.menu-toggle{
+
+    display:none;
+
+    border:0;
+
+    background:none;
+
+    font-size:28px;
+
+    cursor:pointer;
+
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+
+    min-height:calc(100vh - 237px);
+
+    padding:90px 6% 70px;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    align-items:center;
+
+    gap:60px;
+
+    max-width:1400px;
+
+    margin:auto;
+
+}
+
+
+.hero-small{
+
+    color:var(--gold);
+
+    text-transform:uppercase;
+
+    letter-spacing:4px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    margin-bottom:18px;
+
+}
+
+
+.hero h1{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:
+    clamp(52px,7vw,88px);
+
+    line-height:1;
+
+    font-weight:600;
+
+    margin-bottom:25px;
+
+}
+
+
+.hero h1 span{
+
+    color:var(--gold);
+
+    font-style:italic;
+
+}
+
+
+.hero p{
+
+    max-width:540px;
+
+    color:var(--muted);
+
+    line-height:1.8;
+
+    font-size:17px;
+
+    margin-bottom:35px;
+
+}
+
+
+.hero-buttons{
+
+    display:flex;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+
+}
+
+
+.btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:15px 28px;
+
+    border-radius:35px;
+
+    background:var(--black);
+
+    color:white;
+
+    border:1px solid var(--black);
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+
+.btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 12px 25px rgba(0,0,0,.15);
+
+}
+
+
+.btn-outline{
+
+    background:transparent;
+
+    color:var(--black);
+
+    border-color:var(--border);
+
+}
+
+
+.hero-image{
+
+    position:relative;
+
+}
+
+
+.hero-image img{
+
+    height:620px;
+
+    object-fit:cover;
+
+    border-radius:
+    190px 190px 20px 20px;
+
+    box-shadow:var(--shadow);
+
+}
+
+
+.hero-badge{
+
+    position:absolute;
+
+    bottom:35px;
+
+    left:-35px;
+
+    background:white;
+
+    padding:20px 25px;
+
+    border-radius:15px;
+
+    box-shadow:var(--shadow);
+
+}
+
+
+.hero-badge strong{
+
+    display:block;
+
+    font-family:"Playfair Display",serif;
+
+    font-size:25px;
+
+}
+
+
+.hero-badge span{
+
+    color:var(--muted);
+
+    font-size:13px;
+
+}
+
+
+/* =========================================================
+   GENERAL SECTIONS
+========================================================= */
+
+section{
+    padding:100px 6%;
+}
+
+
+.section-container{
+
+    max-width:1200px;
+
+    margin:auto;
+
+}
+
+
+.section-heading{
+
+    text-align:center;
+
+    max-width:700px;
+
+    margin:
+    0 auto 55px;
+
+}
+
+
+.section-heading span{
+
+    color:var(--gold);
+
+    font-size:12px;
+
+    letter-spacing:4px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+}
+
+
+.section-heading h2{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:48px;
+
+    margin:12px 0 15px;
+
+}
+
+
+.section-heading p{
+
+    color:var(--muted);
+
+    line-height:1.7;
+
+}
+
+
+/* =========================================================
+   SERVICES
+========================================================= */
+
+.services{
+
+    background:white;
+
+}
+
+
+.service-categories{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:10px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:35px;
+
+}
+
+
+.category-btn{
+
+    border:1px solid var(--border);
+
+    background:white;
+
+    padding:11px 20px;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+
+.category-btn.active,
+.category-btn:hover{
+
+    background:var(--black);
+
+    color:white;
+
+}
+
+
+.service-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:20px;
+
+}
+
+
+.service-card{
+
+    padding:30px;
+
+    border:1px solid var(--border);
+
+    background:var(--cream);
+
+    border-radius:18px;
+
+    transition:.35s;
+
+}
+
+
+.service-card:hover{
+
+    transform:translateY(-7px);
+
+    box-shadow:var(--shadow);
+
+}
+
+
+.service-icon{
+
+    width:55px;
+
+    height:55px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:white;
+
+    font-size:25px;
+
+    margin-bottom:22px;
+
+}
+
+
+.service-card h3{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:25px;
+
+    margin-bottom:10px;
+
+}
+
+
+.service-card p{
+
+    color:var(--muted);
+
+    line-height:1.6;
+
+    font-size:14px;
+
+    min-height:48px;
+
+}
+
+
+.service-bottom{
+
+    margin-top:22px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+}
+
+
+.price{
+
+    font-weight:700;
+
+    color:var(--gold);
+
+    font-size:18px;
+
+}
+
+
+.small-book{
+
+    font-size:13px;
+
+    padding:9px 15px;
+
+    border-radius:20px;
+
+    background:var(--black);
+
+    color:white;
+
+}
+
+
+/* =========================================================
+   ABOUT
+========================================================= */
+
+.about{
+
+    background:var(--cream);
+
+}
+
+
+.about-grid{
+
+    max-width:1200px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    1fr 1fr;
+
+    gap:70px;
+
+    align-items:center;
+
+}
+
+
+.about-images{
+
+    display:grid;
+
+    grid-template-columns:
+    1fr 1fr;
+
+    gap:18px;
+
+}
+
+
+.about-images img{
+
+    height:310px;
+
+    object-fit:cover;
+
+    border-radius:15px;
+
+}
+
+
+.about-images img:last-child{
+
+    margin-top:50px;
+
+}
+
+
+.about-text span{
+
+    color:var(--gold);
+
+    letter-spacing:4px;
+
+    font-size:12px;
+
+    font-weight:bold;
+
+}
+
+
+.about-text h2{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:48px;
+
+    margin:15px 0 20px;
+
+}
+
+
+.about-text p{
+
+    color:var(--muted);
+
+    line-height:1.8;
+
+    margin-bottom:18px;
+
+}
+
+
+.features{
+
+    display:grid;
+
+    grid-template-columns:
+    1fr 1fr;
+
+    gap:15px;
+
+    margin-top:30px;
+
+}
+
+
+.feature{
+
+    display:flex;
+
+    gap:10px;
+
+    align-items:center;
+
+    font-weight:600;
+
+}
+
+
+.feature span{
+
+    color:var(--gold);
+
+    font-size:20px;
+
+}
+
+
+/* =========================================================
+   SPECIAL OFFER
+========================================================= */
+
+.special-offer{
+
+    background:var(--black);
+
+    color:white;
+
+    padding:70px 6%;
+
+}
+
+
+.special-offer-box{
+
+    max-width:1100px;
+
+    margin:auto;
+
+    border:
+    1px solid rgba(255,255,255,.15);
+
+    border-radius:25px;
+
+    padding:60px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:40px;
+
+}
+
+
+.special-offer span{
+
+    color:var(--gold-light);
+
+    text-transform:uppercase;
+
+    letter-spacing:4px;
+
+    font-size:12px;
+
+    font-weight:bold;
+
+}
+
+
+.special-offer h2{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:48px;
+
+    margin:15px 0;
+
+}
+
+
+.special-offer p{
+
+    color:#c7c0b9;
+
+}
+
+
+.special-offer .btn{
+
+    background:white;
+
+    color:var(--black);
+
+    border-color:white;
+
+    white-space:nowrap;
+
+}
+
+
+/* =========================================================
+   GALLERY
+========================================================= */
+
+.gallery{
+
+    background:white;
+
+}
+
+
+.gallery-grid{
+
+    max-width:1200px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    grid-auto-rows:240px;
+
+    gap:15px;
+
+}
+
+
+.gallery-item{
+
+    overflow:hidden;
+
+    border-radius:15px;
+
+}
+
+
+.gallery-item img{
+
+    height:100%;
+
+    object-fit:cover;
+
+    transition:.5s;
+
+}
+
+
+.gallery-item:hover img{
+
+    transform:scale(1.08);
+
+}
+
+
+.gallery-item:nth-child(1){
+
+    grid-column:span 2;
+
+    grid-row:span 2;
+
+}
+
+
+.gallery-item:nth-child(4){
+
+    grid-column:span 2;
+
+}
+
+
+/* =========================================================
+   TEAM
+========================================================= */
+
+.team-grid{
+
+    max-width:1000px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:25px;
+
+}
+
+
+.team-card{
+
+    text-align:center;
+
+}
+
+
+.team-card img{
+
+    height:350px;
+
+    object-fit:cover;
+
+    border-radius:
+    150px 150px 15px 15px;
+
+    margin-bottom:20px;
+
+}
+
+
+.team-card h3{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:25px;
+
+}
+
+
+.team-card p{
+
+    color:var(--gold);
+
+    font-size:13px;
+
+    margin-top:5px;
+
+}
+
+
+/* =========================================================
+   REVIEWS
+========================================================= */
+
+.reviews{
+
+    background:white;
+
+}
+
+
+.review-grid{
+
+    max-width:1100px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:20px;
+
+}
+
+
+.review{
+
+    padding:30px;
+
+    background:var(--cream);
+
+    border-radius:18px;
+
+}
+
+
+.stars{
+
+    color:var(--gold);
+
+    letter-spacing:4px;
+
+    margin-bottom:18px;
+
+}
+
+
+.review p{
+
+    color:var(--muted);
+
+    line-height:1.7;
+
+    font-style:italic;
+
+}
+
+
+.reviewer{
+
+    margin-top:22px;
+
+    font-weight:700;
+
+}
+
+
+/* =========================================================
+   BOOKING
+========================================================= */
+
+.booking{
+
+    background:var(--cream);
+
+}
+
+
+.booking-box{
+
+    max-width:1000px;
+
+    margin:auto;
+
+    background:white;
+
+    padding:45px;
+
+    border-radius:25px;
+
+    box-shadow:var(--shadow);
+
+}
+
+
+.booking-form{
+
+    display:grid;
+
+    grid-template-columns:
+    1fr 1fr;
+
+    gap:20px;
+
+}
+
+
+.form-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+
+.form-group.full{
+
+    grid-column:1/-1;
+
+}
+
+
+.form-group label{
+
+    font-size:13px;
+
+    font-weight:700;
+
+}
+
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+
+    padding:14px 15px;
+
+    border:
+    1px solid var(--border);
+
+    border-radius:10px;
+
+    outline:none;
+
+    background:#fff;
+
+}
+
+
+.form-group textarea{
+
+    min-height:110px;
+
+    resize:vertical;
+
+}
+
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+
+    border-color:var(--gold);
+
+}
+
+
+.submit-btn{
+
+    border:0;
+
+    cursor:pointer;
+
+    margin-top:5px;
+
+}
+
+
+/* =========================================================
+   FAQ
+========================================================= */
+
+.faq{
+
+    background:white;
+
+}
+
+
+.faq-container{
+
+    max-width:850px;
+
+    margin:auto;
+
+}
+
+
+.faq-item{
+
+    border-bottom:
+    1px solid var(--border);
+
+}
+
+
+.faq-question{
+
+    padding:22px 0;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    cursor:pointer;
+
+    font-weight:700;
+
+}
+
+
+.faq-answer{
+
+    max-height:0;
+
+    overflow:hidden;
+
+    color:var(--muted);
+
+    line-height:1.7;
+
+    transition:.4s;
+
+}
+
+
+.faq-item.open .faq-answer{
+
+    max-height:150px;
+
+    padding-bottom:20px;
+
+}
+
+
+.faq-question span{
+
+    font-size:22px;
+
+    transition:.3s;
+
+}
+
+
+.faq-item.open
+.faq-question span{
+
+    transform:rotate(45deg);
+
+}
+
+
+/* =========================================================
+   CONTACT
+========================================================= */
+
+.contact{
+
+    background:var(--black);
+
+    color:white;
+
+}
+
+
+.contact-grid{
+
+    max-width:1100px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    1fr 1fr;
+
+    gap:60px;
+
+}
+
+
+.contact h2{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:48px;
+
+    margin:12px 0 20px;
+
+}
+
+
+.contact-intro{
+
+    color:#bdb5ad;
+
+    line-height:1.7;
+
+}
+
+
+.contact-details{
+
+    margin-top:35px;
+
+}
+
+
+.contact-detail{
+
+    margin-bottom:22px;
+
+}
+
+
+.contact-detail span{
+
+    display:block;
+
+    color:var(--gold-light);
+
+    font-size:12px;
+
+    text-transform:uppercase;
+
+    letter-spacing:2px;
+
+    margin-bottom:5px;
+
+}
+
+
+.contact-detail p{
+
+    color:#ddd5cd;
+
+}
+
+
+.contact-map{
+
+    min-height:400px;
+
+    background:#2a2725;
+
+    border-radius:20px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    padding:30px;
+
+}
+
+
+.map-icon{
+
+    font-size:50px;
+
+    margin-bottom:15px;
+
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer{
+
+    background:#111;
+
+    color:#aaa;
+
+    padding:30px 6%;
+
+    text-align:center;
+
+    font-size:13px;
+
+}
+
+
+footer strong{
+
+    color:white;
+
+}
+
+
+/* =========================================================
+   WHATSAPP
+========================================================= */
+
+.whatsapp{
+
+    position:fixed;
+
+    right:22px;
+
+    bottom:25px;
+
+    width:58px;
+
+    height:58px;
+
+    border-radius:50%;
+
+    background:#25D366;
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:27px;
+
+    z-index:900;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,.2);
+
+    transition:.3s;
+
+}
+
+
+.whatsapp:hover{
+
+    transform:scale(1.08);
+
+}
+
+
+/* =========================================================
+   MOBILE BOTTOM BAR
+========================================================= */
+
+.mobile-bar{
+
+    display:none;
+
+}
+
+
+/* =========================================================
+   SCROLL ANIMATION
+========================================================= */
+
+.reveal{
+
+    opacity:0;
+
+    transform:translateY(30px);
+
+    transition:1s;
+
+}
+
+
+.reveal.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media(max-width:950px){
+
+    .nav-links{
+
+        position:absolute;
+
+        top:82px;
+
+        left:0;
+
+        width:100%;
+
+        background:var(--cream);
+
+        display:none;
+
+        flex-direction:column;
+
+        padding:25px;
+
+        border-bottom:
+        1px solid var(--border);
+
+    }
+
+
+    .nav-links.active{
+
+        display:flex;
+
+    }
+
+
+    .menu-toggle{
+
+        display:block;
+
+    }
+
+
+    .hero{
+
+        grid-template-columns:1fr;
+
+        text-align:center;
+
+        padding-top:70px;
+
+    }
+
+
+    .hero p{
+
+        margin-left:auto;
+
+        margin-right:auto;
+
+    }
+
+
+    .hero-buttons{
+
+        justify-content:center;
+
+    }
+
+
+    .hero-image img{
+
+        height:520px;
+
+    }
+
+
+    .hero-badge{
+
+        left:15px;
+
+    }
+
+
+    .service-grid{
+
+        grid-template-columns:
+        1fr 1fr;
+
+    }
+
+
+    .about-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .gallery-grid{
+
+        grid-template-columns:
+        1fr 1fr;
+
+    }
+
+
+    .team-grid{
+
+        grid-template-columns:
+        1fr 1fr;
+
+    }
+
+
+    .review-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .contact-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .special-offer-box{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:600px){
+
+    section{
+
+        padding:75px 20px;
+
+    }
+
+
+    /* TOP SLIDER */
+
+    .offer-slider{
+
+        height:190px;
+
+    }
+
+
+    .offer-overlay{
+
+        padding:
+        15px 48px;
+
+    }
+
+
+    .offer-overlay span{
+
+        font-size:9px;
+
+        letter-spacing:2px;
+
+    }
+
+
+    .offer-overlay h2{
+
+        font-size:28px;
+
+    }
+
+
+    .offer-overlay p{
+
+        font-size:12px;
+
+    }
+
+
+    .offer-btn{
+
+        font-size:10px;
+
+        padding:7px 14px;
+
+    }
+
+
+    .offer-arrow{
+
+        width:32px;
+
+        height:32px;
+
+        font-size:24px;
+
+    }
+
+
+    .offer-prev{
+
+        left:10px;
+
+    }
+
+
+    .offer-next{
+
+        right:10px;
+
+    }
+
+
+    /* NAVBAR */
+
+    .navbar{
+
+        padding:0 20px;
+
+        height:70px;
+
+    }
+
+
+    .nav-links{
+
+        top:70px;
+
+    }
+
+
+    .logo{
+
+        font-size:23px;
+
+    }
+
+
+    /* HERO */
+
+    .hero{
+
+        padding:
+        65px 20px 60px;
+
+        gap:35px;
+
+    }
+
+
+    .hero h1{
+
+        font-size:53px;
+
+    }
+
+
+    .hero p{
+
+        font-size:15px;
+
+    }
+
+
+    .hero-image img{
+
+        height:430px;
+
+        border-radius:
+        130px 130px 15px 15px;
+
+    }
+
+
+    .hero-badge{
+
+        bottom:20px;
+
+        padding:15px;
+
+    }
+
+
+    /* HEADINGS */
+
+    .section-heading h2,
+    .about-text h2,
+    .contact h2,
+    .special-offer h2{
+
+        font-size:38px;
+
+    }
+
+
+    /* SERVICES */
+
+    .service-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    /* ABOUT */
+
+    .about-images{
+
+        gap:10px;
+
+    }
+
+
+    .about-images img{
+
+        height:230px;
+
+    }
+
+
+    .about-images img:last-child{
+
+        margin-top:30px;
+
+    }
+
+
+    .features{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    /* SPECIAL OFFER */
+
+    .special-offer{
+
+        padding:45px 20px;
+
+    }
+
+
+    .special-offer-box{
+
+        padding:35px 25px;
+
+    }
+
+
+    /* GALLERY */
+
+    .gallery-grid{
+
+        grid-template-columns:
+        1fr 1fr;
+
+        grid-auto-rows:180px;
+
+    }
+
+
+    .gallery-item:nth-child(1){
+
+        grid-column:span 2;
+
+    }
+
+
+    .gallery-item:nth-child(4){
+
+        grid-column:span 1;
+
+    }
+
+
+    /* TEAM */
+
+    .team-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .team-card img{
+
+        height:400px;
+
+    }
+
+
+    /* BOOKING */
+
+    .booking-box{
+
+        padding:25px 18px;
+
+    }
+
+
+    .booking-form{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .form-group.full{
+
+        grid-column:auto;
+
+    }
+
+
+    /* CONTACT */
+
+    .contact-map{
+
+        min-height:300px;
+
+    }
+
+
+    /* WHATSAPP */
+
+    .whatsapp{
+
+        bottom:80px;
+
+        right:18px;
+
+    }
+
+
+    /* MOBILE BOTTOM */
+
+    .mobile-bar{
+
+        position:fixed;
+
+        display:grid;
+
+        grid-template-columns:
+        1fr 1fr;
+
+        bottom:0;
+
+        left:0;
+
+        width:100%;
+
+        background:white;
+
+        z-index:850;
+
+        box-shadow:
+        0 -5px 25px rgba(0,0,0,.12);
+
+    }
+
+
+    .mobile-bar a{
+
+        text-align:center;
+
+        padding:15px;
+
+        font-weight:700;
+
+        font-size:14px;
+
+    }
+
+
+    .mobile-bar a:first-child{
+
+        background:var(--black);
+
+        color:white;
+
+    }
+
+
+    footer{
+
+        padding-bottom:80px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     TOP OFFER SLIDESHOW
+========================================================= -->
+
+<div class="offer-slider">
+
+
+    <!-- SLIDE 1 -->
+
+    <div class="offer-slide active">
+
+        <img
+        src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=85"
+        alt="Salon offer">
+
+        <div class="offer-overlay">
+
+            <div>
+
+                <span>
+                    LIMITED TIME OFFER
+                </span>
+
+                <h2>
+                    20% OFF
+                </h2>
+
+                <p>
+                    On Hair Spa & Facial Treatments
+                </p>
+
+                <a href="#booking"
+                   class="offer-btn">
+
+                    BOOK NOW →
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SLIDE 2 -->
+
+    <div class="offer-slide">
+
+        <img
+        src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1600&q=85"
+        alt="Bridal offer">
+
+        <div class="offer-overlay">
+
+            <div>
+
+                <span>
+                    BRIDAL SPECIAL
+                </span>
+
+                <h2>
+                    BRIDAL BEAUTY
+                </h2>
+
+                <p>
+                    Packages starting from ₹7,999
+                </p>
+
+                <a href="#booking"
+                   class="offer-btn">
+
+                    RESERVE NOW →
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SLIDE 3 -->
+
+    <div class="offer-slide">
+
+        <img
+        src="https://images.unsplash.com/photo-1487412912498-0447578fcca8?auto=format&fit=crop&w=1600&q=85"
+        alt="Beauty offer">
+
+        <div class="offer-overlay">
+
+            <div>
+
+                <span>
+                    WEEKEND SPECIAL
+                </span>
+
+                <h2>
+                    GLOW PACKAGE
+                </h2>
+
+                <p>
+                    Facial + Hair Spa + Manicure — ₹1,999
+                </p>
+
+                <a href="#booking"
+                   class="offer-btn">
+
+                    CLAIM OFFER →
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SLIDE 4 -->
+
+    <div class="offer-slide">
+
+        <img
+        src="https://images.unsplash.com/photo-1526045478516-99145907023c?auto=format&fit=crop&w=1600&q=85"
+        alt="New client offer">
+
+        <div class="offer-overlay">
+
+            <div>
+
+                <span>
+                    WELCOME OFFER
+                </span>
+
+                <h2>
+                    NEW CLIENTS
+                </h2>
+
+                <p>
+                    Get ₹500 OFF your first visit
+                </p>
+
+                <a href="#booking"
+                   class="offer-btn">
+
+                    BOOK TODAY →
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ARROWS -->
+
+    <button
+    class="offer-arrow offer-prev"
+    onclick="changeOffer(-1)">
+
+        ‹
+
+    </button>
+
+
+    <button
+    class="offer-arrow offer-next"
+    onclick="changeOffer(1)">
+
+        ›
+
+    </button>
+
+
+    <!-- DOTS -->
+
+    <div class="offer-dots">
+
+        <span
+        class="offer-dot active"
+        onclick="showOffer(0)">
+        </span>
+
+        <span
+        class="offer-dot"
+        onclick="showOffer(1)">
+        </span>
+
+        <span
+        class="offer-dot"
+        onclick="showOffer(2)">
+        </span>
+
+        <span
+        class="offer-dot"
+        onclick="showOffer(3)">
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<header>
+
+<nav class="navbar">
+
+
+<a href="#home"
+   class="logo">
+
+    JAZZY SALON<span>.</span>
+
+</a>
+
+
+<ul class="nav-links"
+    id="navLinks">
+
+    <li>
+        <a href="#home">
+            Home
+        </a>
+    </li>
+
+    <li>
+        <a href="#services">
+            Services
+        </a>
+    </li>
+
+    <li>
+        <a href="#about">
+            About
+        </a>
+    </li>
+
+    <li>
+        <a href="#gallery">
+            Gallery
+        </a>
+    </li>
+
+    <li>
+        <a href="#team">
+            Team
+        </a>
+    </li>
+
+    <li>
+        <a href="#reviews">
+            Reviews
+        </a>
+    </li>
+
+    <li>
+        <a href="#contact">
+            Contact
+        </a>
+    </li>
+
+    <li>
+
+        <a href="#booking"
+           class="nav-book">
+
+            Book Appointment
+
+        </a>
+
+    </li>
+
+</ul>
+
+
+<button
+class="menu-toggle"
+onclick="toggleMenu()">
+
+    ☰
+
+</button>
+
+
+</nav>
+
+</header>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="hero"
+         id="home">
+
+
+<div class="hero-content reveal">
+
+
+<div class="hero-small">
+
+    Beauty • Style • Confidence
+
+</div>
+
+
+<h1>
+
+    Your beauty,<br>
+
+    <span>
+        beautifully
+    </span>
+
+    defined.
+
+</h1>
+
+
+<div class="hero-buttons">
+
+
+<a href="#booking"
+   class="btn">
+
+    Book Appointment →
+
+</a>
+
+
+<a href="#services"
+   class="btn btn-outline">
+
+    Explore Services
+
+</a>
+
+
+</div>
+
+
+</div>
+
+
+<div class="hero-image reveal">
+
+
+<img
+src="https://i.ibb.co/dSf22PM/Photos-vc3-PHAW1gj.png"
+alt="Luxury salon">
+
+
+<div class="hero-badge">
+
+    <strong>
+        Years
+    </strong>
+
+    <span>
+        of beauty expertise
+    </span>
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+<!-- =========================================================
+     SERVICES
+========================================================= -->
+
+<section class="services"
+         id="services">
+
+
+<div class="section-container">
+
+
+<div class="section-heading reveal">
+
+
+    <h2>
+        Our Services
+    </h2>
+
+
+</div>
+
+
+<div class="service-categories">
+
+
+<button
+class="category-btn active"
+onclick="filterServices('all',this)">
+
+    All
+
+</button>
+
+
+<button
+class="category-btn"
+onclick="filterServices('hair',this)">
+
+    Hair
+
+</button>
+
+
+<button
+class="category-btn"
+onclick="filterServices('skin',this)">
+
+    Skin
+
+</button>
+
+
+<button
+class="category-btn"
+onclick="filterServices('makeup',this)">
+
+    Makeup
+
+</button>
+
+
+<button
+class="category-btn"
+onclick="filterServices('nails',this)">
+
+    Nails
+
+</button>
+
+
+</div>
+
+
+<div class="service-grid"
+     id="serviceGrid">
+
+
+<!-- SERVICE -->
+
+<div class="service-card reveal"
+     data-category="hair">
+
+    <div class="service-icon">
+        ✂️
+    </div>
+
+    <h3>
+        Haircut & Styling
+    </h3>
+
+
+    <div class="service-bottom">
+
+        <span class="price">
+            Starting From - ₹??
+        </span>
+
+        <a href="#booking"
+           class="small-book">
+
+            Book
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="service-card reveal"
+     data-category="hair">
+
+    <div class="service-icon">
+        ✨
+    </div>
+
+    <h3>
+        Hair Spa
+    </h3>
+
+    <div class="service-bottom">
+
+        <span class="price">
+            Starting From - ₹??
+        </span>
+
+        <a href="#booking"
+           class="small-book">
+
+            Book
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="service-card reveal"
+     data-category="hair">
+
+    <div class="service-icon">
+        🎨
+    </div>
+
+    <h3>
+        Hair Coloring
+    </h3>
+
+    <div class="service-bottom">
+
+        <span class="price">
+            Starting From - ₹??
+        </span>
+
+        <a href="#booking"
+           class="small-book">
+
+            Book
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="service-card reveal"
+     data-category="skin">
+
+    <div class="service-icon">
+        🌸
+    </div>
+
+    <h3>
+        Glow Facial
+    </h3>
+
+    <div class="service-bottom">
+
+        <span class="price">
+            Starting From - ₹??
+        </span>
+
+        <a href="#booking"
+           class="small-book">
+
+            Book
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="service-card reveal"
+     data-category="skin">
+
+    <div class="service-icon">
+        💆
+    </div>
+
+    <h3>
+        Premium Cleanup
+    </h3>
+
+    <div class="service-bottom">
+
+        <span class="price">
+            Starting From - ₹??
+        </span>
+
+        <a href="#booking"
+           class="small-book">
+
+            Book
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="service-card reveal"
+     data-category="makeup">
+
+    <div class="service-icon">
+        💄
+    </div>
+
+    <h3>
+        Party Makeup
+    </h3>
+
+    <div class="service-bottom">
+
+        <span class="price">
+            Starting From - ₹??
+        </span>
+
+        <a href="#booking"
+           class="small-book">
+
+            Book
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="service-card reveal"
+     data-category="makeup">
+
+    <div class="service-icon">
+        👰
+    </div>
+
+    <h3>
+        Bridal Makeup
+    </h3>
+
+    <div class="service-bottom">
+
+        <span class="price">
+            Starting From - ₹??
+        </span>
+
+        <a href="#booking"
+           class="small-book">
+
+            Book
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="service-card reveal"
+     data-category="nails">
+
+    <div class="service-icon">
+        💅
+    </div>
+
+    <h3>
+        Manicure
+    </h3>
+
+    <div class="service-bottom">
+
+        <span class="price">
+            ₹499
+        </span>
+
+        <a href="#booking"
+           class="small-book">
+
+            Book
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="service-card reveal"
+     data-category="nails">
+
+    <div class="service-icon">
+        🦶
+    </div>
+
+    <h3>
+        Pedicure
+    </h3>
+
+    <div class="service-bottom">
+
+        <span class="price">
+            ₹599
+        </span>
+
+        <a href="#booking"
+           class="small-book">
+
+            Book
+
+        </a>
+
+    </div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     ABOUT
+========================================================= -->
+
+<section class="about"
+         id="about">
+
+
+<div class="about-grid">
+
+
+<div class="about-images reveal">
+
+
+<img
+src="https://i.ibb.co/9kC9hJfc/chrome-Ta-UCCx-BLc3.png"
+alt="Salon interior">
+
+
+<img
+src="https://i.ibb.co/zT7P0Wmw/chrome-QYk-Dc-XM4om.png"
+alt="Beauty styling">
+
+
+</div>
+
+
+<div class="about-text reveal">
+
+
+<span>
+    ABOUT JAZZY SALON
+</span>
+
+
+<h2>
+    Where beauty meets confidence.
+</h2>
+
+
+<p>
+  Jazzy Salon is a modern salon made for beauty, comfort, and self-care.
+</p>
+
+
+<div class="features">
+
+
+<div class="feature">
+
+    <span>✓</span>
+
+    Premium Products
+
+</div>
+
+
+<div class="feature">
+
+    <span>✓</span>
+
+    Experienced Stylists
+
+</div>
+
+
+<div class="feature">
+
+    <span>✓</span>
+
+    Personalized Service
+
+</div>
+
+
+<div class="feature">
+
+    <span>✓</span>
+
+    Hygienic Environment
+
+</div>
+
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     SPECIAL OFFER
+========================================================= -->
+
+<section class="special-offer">
+
+
+<div class="special-offer-box reveal">
+
+
+<div>
+
+    <span>
+        Limited Time Offer
+    </span>
+
+    <h2>
+        ? ? ? 
+    </h2>
+
+    <p>
+        In this section you add your day to day offers
+    </p>
+
+</div>
+
+
+<a href="#booking"
+   class="btn">
+
+    Claim Offer →
+
+</a>
+
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     GALLERY
+========================================================= -->
+
+<section class="gallery"
+         id="gallery">
+
+
+<div class="section-heading reveal">
+
+    <span>
+        Our Work
+    </span>
+
+    <h2>
+        Beauty Gallery
+    </h2>
+
+    <p>
+        A glimpse of our work, our space and the transformations
+        we create for our clients.
+    </p>
+
+</div>
+
+
+<div class="gallery-grid">
+
+
+<div class="gallery-item reveal">
+
+<img
+src="https://i.ibb.co/fYvdfGGM/chrome-y4j1rc-VJa9.png"
+alt="Salon">
+
+</div>
+
+
+<div class="gallery-item reveal">
+
+<img
+src="https://i.ibb.co/fYvdfGGM/chrome-y4j1rc-VJa9.png"
+alt="Beauty">
+
+</div>
+
+
+<div class="gallery-item reveal">
+
+<img
+src="https://i.ibb.co/fYvdfGGM/chrome-y4j1rc-VJa9.png"
+alt="Makeup">
+
+</div>
+
+
+<div class="gallery-item reveal">
+
+<img
+src="https://i.ibb.co/fYvdfGGM/chrome-y4j1rc-VJa9.png"
+alt="Beauty products">
+
+</div>
+
+
+<div class="gallery-item reveal">
+
+<img
+src="https://i.ibb.co/fYvdfGGM/chrome-y4j1rc-VJa9.png"
+alt="Makeup artist">
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     TEAM
+========================================================= -->
+
+<section id="team">
+
+
+<div class="section-heading reveal">
+
+    <h2>
+        Our Team
+    </h2>
+
+    <p>
+        We have skilled and professional beautician to make you feel best.
+    </p>
+
+</div>
+
+
+<div class="team-grid">
+
+
+<div class="team-card reveal">
+
+<img
+src="https://i.ibb.co/whfSWBc2/chrome-is-Q3fntjo2.png"
+alt="Hair stylist">
+
+<h3>
+    Your employee
+</h3>
+
+<p>
+    Makeup Artist
+</p>
+
+</div>
+
+
+<div class="team-card reveal">
+
+<img
+src="https://i.ibb.co/zT7P0Wmw/chrome-QYk-Dc-XM4om.png"
+alt="Makeup artist">
+
+<h3>
+    Kanu Priya
+</h3>
+
+<p>
+    Owner
+</p>
+
+</div>
+
+
+<div class="team-card reveal">
+
+<img
+src="https://i.ibb.co/whfSWBc2/chrome-is-Q3fntjo2.png"
+alt="Beauty specialist">
+
+<h3>
+    Your Employee
+</h3>
+
+<p>
+    Makeup Artist
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     REVIEWS
+========================================================= -->
+
+<section class="reviews"
+         id="reviews">
+
+
+<div class="section-heading reveal">
+
+    <span>
+        Client Love
+    </span>
+
+    <h2>
+        Client Reviews if you want to add 
+    </h2>
+
+</div>
+
+
+<div class="review-grid">
+
+
+<div class="review reveal">
+
+    <div class="stars">
+        ★★★★★
+    </div>
+
+    <p>
+? ? ?
+    </p>
+
+    <div class="reviewer">
+        ----------
+    </div>
+
+</div>
+
+
+<div class="review reveal">
+
+    <div class="stars">
+        ★★★★★
+    </div>
+
+    <p>
+? ? ?
+    </p>
+
+    <div class="reviewer">
+        -------------
+    </div>
+
+</div>
+
+
+<div class="review reveal">
+
+    <div class="stars">
+        ★★★★★
+    </div>
+
+    <p>
+? ? ?
+    </p>
+
+    <div class="reviewer">
+        -------------
+    </div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     BOOKING
+========================================================= -->
+
+<section class="booking"
+         id="booking">
+
+
+<div class="section-heading reveal">
+
+    <span>
+        Reserve Your Visit
+    </span>
+
+    <h2>
+        Book An Appointment
+    </h2>
+
+    <p>
+        Choose your service and preferred time.
+    </p>
+
+</div>
+
+
+<div class="booking-box reveal">
+
+
+<form class="booking-form"
+      onsubmit="sendBooking(event)">
+
+
+<div class="form-group">
+
+<label>
+    Your Name
+</label>
+
+<input
+type="text"
+id="customerName"
+placeholder="Enter your name"
+required>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+    Phone Number
+</label>
+
+<input
+type="tel"
+id="customerPhone"
+placeholder="9815190491"
+required>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+    Choose Service
+</label>
+
+<select id="service"
+        required>
+
+<option value="">
+    Select a service
+</option>
+
+<option>
+    Haircut & Styling
+</option>
+
+<option>
+    Hair Spa
+</option>
+
+<option>
+    Hair Coloring
+</option>
+
+<option>
+    Glow Facial
+</option>
+
+<option>
+    Premium Cleanup
+</option>
+
+<option>
+    Party Makeup
+</option>
+
+<option>
+    Bridal Makeup
+</option>
+
+<option>
+    Manicure
+</option>
+
+<option>
+    Pedicure
+</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+    Preferred Date
+</label>
+
+<input
+type="date"
+id="date"
+required>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+    Preferred Time
+</label>
+
+<select id="time"
+        required>
+
+<option value="">
+    Select time
+</option>
+
+<option>
+    10:00 AM
+</option>
+
+<option>
+    11:00 AM
+</option>
+
+<option>
+    12:00 PM
+</option>
+
+<option>
+    01:00 PM
+</option>
+
+<option>
+    02:00 PM
+</option>
+
+<option>
+    03:00 PM
+</option>
+
+<option>
+    04:00 PM
+</option>
+
+<option>
+    05:00 PM
+</option>
+
+<option>
+    06:00 PM
+</option>
+
+<option>
+    07:00 PM
+</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+    Number of People
+</label>
+
+<select id="people">
+
+<option>
+    1 Person
+</option>
+
+<option>
+    2 People
+</option>
+
+<option>
+    3 People
+</option>
+
+<option>
+    4+ People
+</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group full">
+
+<label>
+    Additional Message
+</label>
+
+<textarea
+id="message"
+placeholder="Anything we should know?"></textarea>
+
+</div>
+
+
+<div class="form-group full">
+
+<button
+type="submit"
+class="btn submit-btn">
+
+    Confirm Appointment on WhatsApp →
+
+</button>
+
+</div>
+
+
+</form>
+
+</div>
+
+</section>
+
+<!-- =========================================================
+     CONTACT
+========================================================= -->
+
+<section class="contact"
+         id="contact">
+
+
+<div class="contact-grid">
+
+
+<div>
+
+
+<span style="
+color:var(--gold-light);
+letter-spacing:4px;
+font-size:12px;
+">
+
+    COME VISIT
+
+</span>
+
+
+<h2>
+    Let's make you feel beautiful.
+</h2>
+
+
+<p class="contact-intro">
+
+    Visit us for a relaxing beauty experience or contact us
+    to reserve your appointment.
+
+</p>
+
+
+<div class="contact-details">
+
+
+<div class="contact-detail">
+
+<span>
+    Address
+</span>
+
+<p>
+    9th Avenue, Landran Road, Mohali, Punjab
+</p>
+
+</div>
+
+
+<div class="contact-detail">
+
+<span>
+    Phone
+</span>
+
+<p>
+    +91 9815190491
+</p>
+
+</div>
+
+
+<div class="contact-detail">
+
+<span>
+    Opening Hours
+</span>
+
+<p>
+    Monday – Sunday: 10:00 AM – 10:00 PM
+</p>
+
+</div>
+
+
+<div class="contact-detail">
+
+<span>
+    Instagram
+</span>
+
+<p>
+    @jazzyssalon01
+</p>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<div class="contact-map">
+
+
+<div>
+
+    <div class="map-icon">
+        📍
+    </div>
+
+    <h3>
+        Find Us
+    </h3>
+
+    <p style="
+    color:#aaa;
+    margin:10px 0 20px;
+    ">
+
+        9th Avenue, Landran Road, Mohali
+
+    </p>
+
+    <a
+    href="https://www.google.com/maps/place/Jazzy%E2%80%99s+salon/@30.7183052,76.653671,3a,77y,90t/data=!3m8!1e2!3m6!1sCIABIhC8GCadH4DUwS1sungvEdae!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FAHRPTWn-ayLsAffH2n2GticqK_Z1dKA-3EgscFuBOQhrY2qh_9FlCTANq0e0o5M7TynOk8VccCsuql-4Nkj1oLBHdHJxPQrHHZ1CewrestvKkBjRfsTT4NybjMAC1Z7GWrdSIugwotcG2hkvKw4n%3Dw203-h254-k-no!7i498!8i624!4m17!1m7!3m6!1s0x390fef84389556fb:0x6a42982d7d4f1d6b!2zSmF6ennigJlzIHNhbG9u!8m2!3d30.7183332!4d76.6528735!16s%2Fg%2F11mrjjy77r!3m8!1s0x390fef84389556fb:0x6a42982d7d4f1d6b!8m2!3d30.7183332!4d76.6528735!10e5!14m1!1BCgIgARICEAE!16s%2Fg%2F11mrjjy77r?entry=ttu&g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D"
+    target="_blank"
+    class="btn">
+
+        Open Google Maps →
+
+    </a>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+<p>
+
+    © 2026
+    <strong>
+        JAZZY SALON
+    </strong>
+
+    . All Rights Reserved.
+
+</p>
+
+</footer>
+
+
+<!-- =========================================================
+     WHATSAPP
+========================================================= -->
+
+<a
+href="https://wa.me/9815190491"
+target="_blank"
+class="whatsapp"
+aria-label="WhatsApp">
+
+    ☎
+
+</a>
+
+
+<!-- =========================================================
+     MOBILE BOTTOM BAR
+========================================================= -->
+
+<div class="mobile-bar">
+
+<a href="tel:9815190491">
+
+    📞 Call Now
+
+</a>
+
+
+<a href="#booking">
+
+    📅 Book Appointment
+
+</a>
+
+</div>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+
+/* =========================================================
+   OFFER SLIDESHOW
+========================================================= */
+
+let currentOffer = 0;
+
+
+const offerSlides =
+document.querySelectorAll(".offer-slide");
+
+
+const offerDots =
+document.querySelectorAll(".offer-dot");
+
+
+function showOffer(index){
+
+    offerSlides.forEach(slide => {
+
+        slide.classList.remove("active");
+
+    });
+
+
+    offerDots.forEach(dot => {
+
+        dot.classList.remove("active");
+
+    });
+
+
+    currentOffer = index;
+
+
+    offerSlides[currentOffer]
+        .classList.add("active");
+
+
+    offerDots[currentOffer]
+        .classList.add("active");
+
+}
+
+
+function changeOffer(direction){
+
+    currentOffer += direction;
+
+
+    if(currentOffer >= offerSlides.length){
+
+        currentOffer = 0;
+
+    }
+
+
+    if(currentOffer < 0){
+
+        currentOffer =
+        offerSlides.length - 1;
+
+    }
+
+
+    showOffer(currentOffer);
+
+}
+
+
+/* AUTO CHANGE EVERY 4 SECONDS */
+
+setInterval(() => {
+
+    changeOffer(1);
+
+}, 4000);
+
+
+
+/* =========================================================
+   MOBILE NAVIGATION
+========================================================= */
+
+function toggleMenu(){
+
+    document
+    .getElementById("navLinks")
+    .classList
+    .toggle("active");
+
+}
+
+
+document
+.querySelectorAll(".nav-links a")
+.forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        document
+        .getElementById("navLinks")
+        .classList
+        .remove("active");
+
+    });
+
+});
+
+
+
+/* =========================================================
+   SERVICE FILTER
+========================================================= */
+
+function filterServices(category, button){
+
+    document
+    .querySelectorAll(".category-btn")
+    .forEach(btn => {
+
+        btn.classList.remove("active");
+
+    });
+
+
+    button.classList.add("active");
+
+
+    const cards =
+    document.querySelectorAll(".service-card");
+
+
+    cards.forEach(card => {
+
+        if(
+            category === "all" ||
+            card.dataset.category === category
+        ){
+
+            card.style.display = "block";
+
+        }
+
+        else{
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+}
+
+
+
+/* =========================================================
+   WHATSAPP BOOKING
+========================================================= */
+
+function sendBooking(event){
+
+    event.preventDefault();
+
+
+    const name =
+    document
+    .getElementById("customerName")
+    .value;
+
+
+    const phone =
+    document
+    .getElementById("customerPhone")
+    .value;
+
+
+    const service =
+    document
+    .getElementById("service")
+    .value;
+
+
+    const date =
+    document
+    .getElementById("date")
+    .value;
+
+
+    const time =
+    document
+    .getElementById("time")
+    .value;
+
+
+    const people =
+    document
+    .getElementById("people")
+    .value;
+
+
+    const message =
+    document
+    .getElementById("message")
+    .value;
+
+
+    /*
+       CHANGE THIS NUMBER
+       TO THE SALON'S WHATSAPP NUMBER
+    */
+
+    const whatsappNumber =
+    "9815190491";
+
+
+    const text =
+
+`Hello Lumière Salon! 👋
+
+I would like to book an appointment.
+
+👤 Name: ${name}
+
+📱 Phone: ${phone}
+
+💇 Service: ${service}
+
+📅 Date: ${date}
+
+⏰ Time: ${time}
+
+👥 People: ${people}
+
+📝 Message:
+${message || "No additional message"}
+
+Please confirm my appointment.
+
+Thank you!`;
+
+
+    const url =
+    `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+
+
+    window.open(
+        url,
+        "_blank"
+    );
+
+}
+
+
+
+/* =========================================================
+   FAQ
+========================================================= */
+
+function toggleFaq(element){
+
+    const item =
+    element.parentElement;
+
+
+    item.classList.toggle("open");
+
+}
+
+
+
+/* =========================================================
+   SCROLL REVEAL ANIMATION
+========================================================= */
+
+const observer =
+
+new IntersectionObserver(
+
+(entries) => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting){
+
+            entry.target
+            .classList
+            .add("show");
+
+        }
+
+    });
+
+},
+
+{
+    threshold:.12
+}
+
+);
+
+
+document
+.querySelectorAll(".reveal")
+.forEach(element => {
+
+    observer.observe(element);
+
+});
+
+
+
+/* =========================================================
+   DATE PICKER
+========================================================= */
+
+const dateInput =
+document.getElementById("date");
+
+
+const today =
+new Date()
+.toISOString()
+.split("T")[0];
+
+
+dateInput.min = today;
+
+
+</script>
+
+
+</body>
+
+</html>
